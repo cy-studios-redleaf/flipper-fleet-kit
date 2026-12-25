@@ -5,6 +5,11 @@ and troubleshooting your own lab fleet** — reading your own Sub-GHz sensors, d
 serial consoles on your own nodes over GPIO/UART, and pulling capture files off the
 Flipper into a tidy, provenance-tracked archive.
 
+![Sensors and a stuck machine reach the laptop through the Flipper](docs/how-it-fits.svg)
+
+When a machine drops off the network, SSH cannot help you. A Flipper can still open its
+serial console through three wires. It can also log the small radio sensors around your home.
+
 > **Scope / authorized use.** Everything here is for devices and radio links **you
 > own or are explicitly authorized to test**. Sub-GHz capture, RFID/NFC reads, and
 > packet capture are legal to do on your own equipment and your own network; doing
@@ -75,3 +80,18 @@ enter version control. They live in `local/` and `captures/`, both git-ignored. 
 `scripts/quarantine_check.sh` gate greps the tracked tree for secret-shaped strings
 and refuses to pass if any slipped in — run it before any public push. See
 `catalog/QUARANTINE.md`.
+
+## What has been tested
+
+| Part | State |
+| --- | --- |
+| Scripts start and show their help | Checked 2026-12-25 |
+| The privacy gate passes on this repo | Checked 2026-12-25 |
+| Reading files from a real Flipper | **Not confirmed in this repo.** Reports are welcome in Issues |
+
+## Related projects
+
+- [Seravo-0 / Sapor](https://github.com/cy-studios-redleaf/project-25-26-seravo-0-sapor): the local AI that watches a home network. This kit is one of its tools.
+- [RJ45 client link](https://github.com/cy-studios-redleaf/rj45-client-link): try a direct cable first. If the machine does not answer that either, use the serial console here.
+
+MIT licence. Flipper Zero is a trademark of its owner, and this project is not endorsed by them.
