@@ -28,6 +28,8 @@ interpreted correctly.
 
 ## Apps to keep loaded (all first-party / standard)
 
+Free apps worth adding are in [03 — Tools to have ready](03-tools-to-have-ready.md).
+
 - **UART bridge** (built-in) — serial-console rescue. _Core of the loadout._
 - **GPIO** / **USB-UART** — pin control + bridge.
 - **Sub-GHz → Read / Read RAW** (built-in) — sensor telemetry capture.
@@ -37,7 +39,7 @@ interpreted correctly.
 ## Physical kit (the "pro loadout" for carrying to a node)
 
 - Flipper Zero + charged battery.
-- Short DuPont jumper set (for GPIO UART: TX/RX/GND, plus optional 3V3).
+- Short DuPont jumper set (for GPIO UART: TX/RX/GND).
 - A labeled GND + TX + RX pigtail so console hookups are repeatable.
 - USB-C cable (host pull + charging).
 - _Optional:_ ESP32 Wi-Fi Dev Board (read-only survey only, see research §4).
@@ -49,6 +51,8 @@ interpreted correctly.
 | 13 | USART TX | node RX |
 | 14 | USART RX | node TX |
 | 11 / 8 / 18 | GND | node GND |
-| 9 | 3V3 (out) | only if powering a 3V3 adapter |
+| 9 | 3V3 (out) | leave empty; the machine has its own power |
+
+**3.3 V headers only.** Never connect these pins to RS-232 or 5 V.
 
 Default console: **115200 8N1**, no flow control.

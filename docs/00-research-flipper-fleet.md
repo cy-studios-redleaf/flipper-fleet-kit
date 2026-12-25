@@ -39,7 +39,7 @@ Our 433/915 MHz sensors beacon periodically. Using **Read RAW** (or the decoded
 **Read** for known protocols like Princeton, Nice FloR-S, etc. — for sensors we own)
 the Flipper logs `.sub` files to `/ext/subghz`. The host then pulls them (see §3) and
 we turn the decoded values into metrics rows in the fleet catalog. We capture **our
-own** sensors only — the protocol/ID allow-list in `local/targets.json` enforces that.
+own** sensors only — `local/targets.json` is your written list of them. The scripts do not check it, so the choice stays with you.
 
 ### C. Access-tag inventory (NFC/RFID/iButton)
 Read our own door fobs / 1-Wire keys to keep an inventory and to test the door node.

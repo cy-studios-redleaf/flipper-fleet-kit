@@ -10,6 +10,8 @@ captures/*
 *.nfc
 *.rfid
 *.ir
+*.ibtn
+*.bin
 *.pcap
 *.pcapng
 

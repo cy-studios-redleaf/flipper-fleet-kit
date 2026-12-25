@@ -6,22 +6,137 @@
   },
   "sd_mount": "/ext",
   "apps": [
-    { "name": "UART bridge", "builtin": true, "role": "serial-console-rescue", "priority": "core" },
-    { "name": "GPIO",        "builtin": true, "role": "pin-control" },
-    { "name": "Sub-GHz",     "builtin": true, "role": "sensor-telemetry-capture", "mode": ["Read", "Read RAW"] },
-    { "name": "NFC",         "builtin": true, "role": "access-inventory" },
-    { "name": "RFID 125kHz", "builtin": true, "role": "access-inventory" },
-    { "name": "iButton",     "builtin": true, "role": "access-inventory" },
-    { "name": "Infrared",    "builtin": true, "role": "lab-av-power-runbook" }
+    {
+      "name": "UART bridge",
+      "builtin": true,
+      "role": "serial-console-rescue",
+      "priority": "core"
+    },
+    {
+      "name": "GPIO",
+      "builtin": true,
+      "role": "pin-control"
+    },
+    {
+      "name": "Sub-GHz",
+      "builtin": true,
+      "role": "sensor-telemetry-capture",
+      "mode": [
+        "Read",
+        "Read RAW"
+      ]
+    },
+    {
+      "name": "NFC",
+      "builtin": true,
+      "role": "access-inventory"
+    },
+    {
+      "name": "RFID 125kHz",
+      "builtin": true,
+      "role": "access-inventory"
+    },
+    {
+      "name": "iButton",
+      "builtin": true,
+      "role": "access-inventory"
+    },
+    {
+      "name": "Infrared",
+      "builtin": true,
+      "role": "lab-av-power-runbook"
+    },
+    {
+      "name": "UART Terminal",
+      "appid": "uart_terminal",
+      "category": "GPIO",
+      "builtin": false,
+      "priority": "core",
+      "role": "read a machine's console on the Flipper itself, without a laptop"
+    },
+    {
+      "name": "UART Logger",
+      "appid": "uart_logger",
+      "category": "GPIO",
+      "builtin": false,
+      "priority": "core",
+      "role": "record a machine's start-up messages to the SD card"
+    },
+    {
+      "name": "Wire Tester",
+      "appid": "wire_tester",
+      "category": "GPIO",
+      "builtin": false,
+      "priority": "core",
+      "role": "beep when a wire is unbroken; check jumpers before blaming the machine"
+    },
+    {
+      "name": "Weather Station",
+      "appid": "weather_station",
+      "category": "Sub-GHz",
+      "builtin": false,
+      "role": "read your own radio thermometers"
+    },
+    {
+      "name": "Temp sensors reader",
+      "appid": "unitemp",
+      "category": "GPIO",
+      "builtin": false,
+      "role": "room or cabinet temperature",
+      "needs": "a wired temperature sensor"
+    },
+    {
+      "name": "i2c Tools",
+      "appid": "i2ctools",
+      "category": "GPIO",
+      "builtin": false,
+      "role": "find small sensor boards on a bench"
+    },
+    {
+      "name": "SPI Mem Manager",
+      "appid": "spi_mem_manager",
+      "category": "GPIO",
+      "builtin": false,
+      "role": "save a copy of a BIOS chip before a repair",
+      "needs": "a clip for the chip, and a check of its voltage"
+    },
+    {
+      "name": "LAN Tester",
+      "appid": "lan_tester",
+      "category": "GPIO",
+      "builtin": false,
+      "role": "test a wall socket: link, address, gateway, VLAN",
+      "needs": "a W5500 Ethernet board"
+    }
   ],
-  "sd_tree": ["subghz", "nfc", "lfrfid", "infrared", "ibutton", "apps"],
-  "uart_console": { "tx_pin": 13, "rx_pin": 14, "gnd_pins": [8, 11, 18], "baud": 115200, "format": "8N1", "flow": "none" },
+  "sd_tree": [
+    "subghz",
+    "nfc",
+    "lfrfid",
+    "infrared",
+    "ibutton",
+    "apps"
+  ],
+  "uart_console": {
+    "tx_pin": 13,
+    "rx_pin": 14,
+    "gnd_pins": [
+      8,
+      11,
+      18
+    ],
+    "baud": 115200,
+    "format": "8N1",
+    "flow": "none"
+  },
   "physical_kit": [
-    "Flipper Zero + charged battery",
-    "DuPont jumpers (TX/RX/GND)",
-    "Labeled GND/TX/RX console pigtail",
-    "USB-C cable",
-    "Optional: ESP32 Wi-Fi Dev Board (read-only survey only)"
+    "Flipper Zero, charged",
+    "microSD card",
+    "USB-C cable that carries data",
+    "jumper wires",
+    "labelled three-wire console lead (GND, TX, RX)",
+    "optional: W5500 Ethernet board",
+    "optional: 8-pin chip clip"
   ],
   "optional_wifi_devboard": {
     "enabled": false,

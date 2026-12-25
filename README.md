@@ -43,15 +43,19 @@ flipper-fleet-kit/
 ├── docs/
 │   ├── 00-research-flipper-fleet.md   # capability research + design
 │   ├── 01-loadout.md                  # what to put on the SD card
-│   └── 02-integration-with-fleet-core.md
+│   ├── 02-integration-with-fleet-core.md
+│   ├── 03-tools-to-have-ready.md      # what to install and pack beforehand
+│   └── 04-rescue-console.md           # three wires into a stuck machine
 ├── loadout/
 │   └── loadout.manifest.json          # declarative SD-card loadout
 ├── collectors/               # host-side Python (talks to Flipper over USB serial)
 │   ├── flipper_cli.py        # thin Flipper CLI client (pyserial)
-│   ├── pull_captures.py      # pull .sub/.nfc/.rfid off the Flipper -> captures/
+│   ├── pull_captures.py      # copy captures off the Flipper, each one checked
+│   ├── check_ready.py        # battery, SD card and apps: is it ready?
 │   └── README.md
 ├── catalog/
 │   └── QUARANTINE.md         # same secret-scrubbing discipline as fleet-core
+├── tests/                    # run without a Flipper
 ├── scripts/
 │   ├── quarantine_check.sh   # pre-publish gate: fails if secrets/captures leak
 │   └── export-public.sh      # produce a sanitized tree for public sharing
@@ -63,15 +67,24 @@ flipper-fleet-kit/
 ## Quick start
 
 ```bash
-# 1. list files on the Flipper (connect it over USB first)
-python3 collectors/flipper_cli.py --list /ext/subghz
+# 0. once: set up Python's serial library
+python3 -m venv .venv && .venv/bin/pip install pyserial
 
-# 2. pull captures into the quarantined captures/ dir with provenance
-python3 collectors/pull_captures.py --src /ext/subghz --kind subghz
+# 1. plug the Flipper in, close qFlipper, and see if it is ready
+.venv/bin/python collectors/check_ready.py
+
+# 2. copy captures into the quarantined captures/ folder
+.venv/bin/python collectors/pull_captures.py --src /ext/subghz --kind subghz
 
 # 3. before you ever share this repo publicly, run the gate:
 scripts/quarantine_check.sh
 ```
+
+**Something already broken?** Go to [the rescue console](docs/04-rescue-console.md).
+**Packing a kit?** See [tools to have ready](docs/03-tools-to-have-ready.md).
+
+> **Used this kit before 25 December 2026?** Older copies saved a `Size:` line at the top of
+> every file and could cut long ones short. Copy those files again from your Flipper.
 
 ## Quarantine
 
@@ -87,6 +100,7 @@ and refuses to pass if any slipped in — run it before any public push. See
 | --- | --- |
 | Scripts start and show their help | Checked 2026-12-25 |
 | The privacy gate passes on this repo | Checked 2026-12-25 |
+| Copying, checking and the readiness report | 12 tests pass against a pretend Flipper built from the official firmware source, 1.5.1 |
 | Reading files from a real Flipper | **Not confirmed in this repo.** Reports are welcome in Issues |
 
 ## Related projects

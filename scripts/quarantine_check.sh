@@ -50,7 +50,7 @@ done
 # 2. Raw captures must never be tracked.
 for f in "${FILES[@]}"; do
   case "$f" in
-    *.sub|*.nfc|*.rfid|*.ir|*.pcap|*.pcapng) flag "$f: raw capture is tracked (must be git-ignored)";;
+    *.sub|*.nfc|*.rfid|*.ir|*.ibtn|*.bin|*.pcap|*.pcapng) flag "$f: raw capture is tracked (must be git-ignored)";;
   esac
 done
 
